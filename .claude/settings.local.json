@@ -23,7 +23,8 @@
       "Bash([ -n \"$TRENDING_DATE\" ])",
       "Bash(TARGET_DATE=2026-09-05 DRY_RUN=1 python3 *)",
       "Bash(git commit *)",
-      "Bash(git fetch *)"
+      "Bash(git fetch *)",
+      "Skill(claude-api)"
     ]
   }
 }

@@ -270,7 +270,7 @@ Explanation:"""
 # ---------------------------------------------------------------------------
 DAILY_SUMMARY_MODEL = "claude-sonnet-4-6"
 DAILY_SUMMARY_TEMPERATURE = 0.3
-DAILY_SUMMARY_MAX_TOKENS = 2048
+DAILY_SUMMARY_MAX_TOKENS = 8192
 DAILY_SUMMARY_PROMPT = """You are producing a scannable list of today's newly-trending \
 Wikipedia articles -- the goal is for a reader to skim it and think "oh yeah, I heard about \
 that" for anything they've seen elsewhere, with an easy path to learn more about each one.

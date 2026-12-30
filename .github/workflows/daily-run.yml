@@ -1,5 +1,9 @@
 name: Daily Wikipedia Trend Analysis
 
+concurrency:
+  group: daily-wikipedia-trend-analysis
+  cancel-in-progress: false
+
 on:
   schedule:
     # Target: 6am Pacific, but GitHub Actions scheduled runs are best-effort

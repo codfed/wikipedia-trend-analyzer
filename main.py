@@ -159,7 +159,6 @@ def main() -> int:
     # Supabase is optional
     supabase_client: SupabaseClient | None = None
     article_saver: ArticleSaver | None = None
-    example_bank = ExampleBank()
     prompt_tracker = PromptTracker()
     try:
         supabase_client = SupabaseClient()
@@ -167,6 +166,7 @@ def main() -> int:
         print("Supabase client initialised")
     except ValueError:
         print("Supabase not configured — saves skipped")
+    example_bank = ExampleBank(supabase_client) if supabase_client else ExampleBank()
 
     # Build the tiered searcher if Serper is available
     enricher: ArticleEnricher | None = None

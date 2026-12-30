@@ -5,6 +5,7 @@ from datetime import date
 
 class FeaturedFeedFetcher:
     BASE_URL = "https://api.wikimedia.org/feed/v1/wikipedia/en/featured"
+    TIMEOUT_SECONDS = 30
 
     def fetch(self, target_date: date = None) -> dict:
         """Fetch the featured feed for a given date (default today)."""
@@ -15,7 +16,7 @@ class FeaturedFeedFetcher:
         headers = {
             "User-Agent": "WikiChronicleSurf/2.0 (https://github.com/codfed/wiki-chronicle-surf; cjfeda@gmail.com)"
         }
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=self.TIMEOUT_SECONDS)
         response.raise_for_status()
         data = response.json()
 

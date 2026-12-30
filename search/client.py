@@ -8,6 +8,7 @@ class SerperClient:
     """Low-level Serper API wrapper (news + web search)."""
 
     BASE_URL = "https://google.serper.dev"
+    TIMEOUT_SECONDS = 30
 
     def __init__(self, api_key: Optional[str] = None):
         self.api_key = api_key or os.getenv("SERPER_API_KEY")
@@ -43,6 +44,8 @@ class SerperClient:
     ) -> dict[str, Any]:
         url = self.BASE_URL + path
         payload = {"q": query, "autocorrect": autocorrect, "tbs": time_range}
-        response = requests.post(url, headers=self._headers, json=payload)
+        response = requests.post(
+            url, headers=self._headers, json=payload, timeout=self.TIMEOUT_SECONDS
+        )
         response.raise_for_status()
         return response.json()
